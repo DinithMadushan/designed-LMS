@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Employees - BCI LMS{% endblock %}
+
+{% block content %}
+<h2>Employee Details</h2>
+
+<h3>Lecturers</h3>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Name</th></tr></thead>
+    <tbody>
+        {% for emp in lecturers %}
+        <tr><td>{{ emp.id }}</td><td>{{ emp.name }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Admins</h3>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Name</th></tr></thead>
+    <tbody>
+        {% for emp in admins %}
+        <tr><td>{{ emp.id }}</td><td>{{ emp.name }}</td></tr>
+        {% endfor %}
+</tbody>
+</table>
+
+<h3>Marketing</h3>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Name</th></tr></thead>
+    <tbody>
+        {% for emp in marketing %}
+        <tr><td>{{ emp.id }}</td><td>{{ emp.name }}</td></tr>
+        {% endfor %}
+</tbody>
+</table>
+
+<h3>Part Time / Cleaners</h3>
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Name</th></tr></thead>
+    <tbody>
+        {% for emp in part_time %}
+        <tr><td>{{ emp.id }}</td><td>{{ emp.name }}</td></tr>
+        {% endfor %}
+</tbody>
+</table>
+{% endblock %}

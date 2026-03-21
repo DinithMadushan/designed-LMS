@@ -21,6 +21,14 @@ class BCIDegree(Course):
         super().showCourses()
         print("\n-------------------------------------------------------------")
 
+    def to_dict(self):
+        return {
+            'name': self.__courseName,
+            'code': self.__courseCode,
+            'credits': self.__courseCredit,
+            'fee': self.__courseFee
+        }
+
 
 class BCIDiploma(Course):
 
@@ -31,6 +39,14 @@ class BCIDiploma(Course):
         super().showCourses()
         print("\n-------------------------------------------------------------")
 
+    def to_dict(self):
+        return {
+            'name': self.__courseName,
+            'code': self.__courseCode,
+            'credits': self.__courseCredit,
+            'fee': self.__courseFee
+        }
+
 class BCICertificate(Course):
     
     def __init__(self,courseName,courseCode,courseCredit,courseFee):
@@ -39,3 +55,11 @@ class BCICertificate(Course):
     def showCourses(self):
         super().showCourses()
         print("\n-------------------------------------------------------------")
+
+    def to_dict(self):
+        return {
+            'name': self.__courseName,
+            'code': self.__courseCode,
+            'credits': self.__courseCredit,
+            'fee': self.__courseFee
+        }

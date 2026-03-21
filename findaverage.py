@@ -22,6 +22,9 @@ class BCIDegreeAverage(Average):
         print(f"Degree Average : {self.calculate_average()}")
         print("\n-------------------------------------------------------------")
 
+    def to_dict(self):
+        return {'average': self.calculate_average(), 'type': 'Degree'}
+
 
 class BCIDiplomaAverage(Average):
     def __init__(self, assignments_marks, paper_marks):
@@ -37,6 +40,9 @@ class BCIDiplomaAverage(Average):
         print(f"Diploma Average : {self.calculate_average()}")
         print("\n-------------------------------------------------------------")
 
+    def to_dict(self):
+        return {'average': self.calculate_average(), 'type': 'Diploma'}
+
 
 class BCICertificateAverage(Average):
     def __init__(self, paper_marks):
@@ -48,3 +54,6 @@ class BCICertificateAverage(Average):
     def showAverage(self):
         print(f"Certificate Course Average : {self.calculate_average()}")
         print("\n-------------------------------------------------------------")
+
+    def to_dict(self):
+        return {'average': self.calculate_average(), 'type': 'Certificate'}

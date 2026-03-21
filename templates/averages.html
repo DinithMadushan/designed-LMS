@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Averages - BCI LMS{% endblock %}
+
+{% block content %}
+<h2>Course Average Details</h2>
+<table class="table table-striped">
+    <thead><tr><th>Type</th><th>Average</th></tr></thead>
+    <tbody>
+        {% for avg in averages %}
+        <tr><td>{{ avg.type }}</td><td>{{ avg.average }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

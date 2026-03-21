@@ -15,3 +15,10 @@ class BCIContact(Contact):
 
     def showContact(self):
         print("\nBCI Campus Address : ",self.address ,"\nContact : ",self.phone,"\nEmail   : ",self.email)
+
+    def to_dict(self):
+        return {
+            'address': self.address,
+            'phone': self.phone,
+            'email': self.email
+        }

@@ -15,5 +15,5 @@ class BCIFaculties(Falcuties):
     def showFaculties(self):
         print("Faculty name : ",self.name)
 
-
-
+    def to_dict(self):
+        return {'name': self.name}

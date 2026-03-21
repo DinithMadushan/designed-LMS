@@ -16,12 +16,22 @@ class BCI_salary_Employee(Employee):
         super().showEmployee()
         print("\n-------------------------------------------------------------")
 
+    def to_dict(self):
+        return {
+            'id': self.__emp_id,
+            'name': self.__name
+        }
+
+
 class BCI_Lecture_Employee(BCI_salary_Employee):
     def __init__(self,emp_id,name):
         super().__init__(emp_id,name)
     def showEmployee(self):
         super().showEmployee()
         print("\n-------------------------------------------------------------")
+
+    def to_dict(self):
+        return super().to_dict()
 
 
 class BCI_Admin_Employee(BCI_salary_Employee):
@@ -30,6 +40,9 @@ class BCI_Admin_Employee(BCI_salary_Employee):
     def showEmployee(self):
         super().showEmployee()
         print("\n-------------------------------------------------------------")
+
+    def to_dict(self):
+        return super().to_dict()
 
 
 class BCI_com_basedEmployee(Employee):
@@ -40,6 +53,12 @@ class BCI_com_basedEmployee(Employee):
         super().showEmployee()
         print("\n-------------------------------------------------------------")
 
+    def to_dict(self):
+        return {
+            'id': self.__emp_id,
+            'name': self.__name
+        }
+
 
 class BCI_Marketing_Employee(BCI_com_basedEmployee):
     def __init__(self,emp_id,name):
@@ -47,6 +66,9 @@ class BCI_Marketing_Employee(BCI_com_basedEmployee):
     def showEmployee(self):
         super().showEmployee()
         print("\n-------------------------------------------------------------")
+
+    def to_dict(self):
+        return super().to_dict()
 
 
 class BCI_part_time_Employee(Employee):
@@ -57,6 +79,12 @@ class BCI_part_time_Employee(Employee):
         super().showEmployee()
         print("\n-------------------------------------------------------------")
 
+    def to_dict(self):
+        return {
+            'id': self.__emp_id,
+            'name': self.__name
+        }
+
 
 class BCI_Cleaner_Employee(BCI_part_time_Employee):
     def __init__(self,emp_id,name):
@@ -64,3 +92,6 @@ class BCI_Cleaner_Employee(BCI_part_time_Employee):
     def showEmployee(self):
         super().showEmployee()
         print("\n-------------------------------------------------------------")
+
+    def to_dict(self):
+        return super().to_dict()
