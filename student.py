@@ -16,9 +16,17 @@ class BCIdegreeStudent(Student):
     def __init__(self,stud_id,stud_name,stud_course,stud_batch,stud_DOB):
         super().__init__(stud_id,stud_name,stud_course,stud_batch,stud_DOB)
 
-
     def showStudents(self):
         super().showStudents()
+
+    def to_dict(self):
+        return {
+            'id': self.__stud_id,
+            'name': self.__stud_name,
+            'course': self.__stud_course,
+            'batch': self.__stud_batch,
+            'dob': self.__stud_DOB
+        }
 
 
 class BCIdiplomaStudent(Student):
@@ -29,6 +37,15 @@ class BCIdiplomaStudent(Student):
     def showStudents(self):
         super().showStudents()
 
+    def to_dict(self):
+        return {
+            'id': self.__stud_id,
+            'name': self.__stud_name,
+            'course': self.__stud_course,
+            'batch': self.__stud_batch,
+            'dob': self.__stud_DOB
+        }
+
 
 class BCIcertificateStudent(Student):
     def __init__(self,stud_id,stud_name,stud_course,stud_batch,stud_DOB):
@@ -37,3 +54,12 @@ class BCIcertificateStudent(Student):
 
     def showStudents(self):
         super().showStudents()
+
+    def to_dict(self):
+        return {
+            'id': self.__stud_id,
+            'name': self.__stud_name,
+            'course': self.__stud_course,
+            'batch': self.__stud_batch,
+            'dob': self.__stud_DOB
+        }
