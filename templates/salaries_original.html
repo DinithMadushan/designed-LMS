@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Salaries - BCI LMS{% endblock %}
+
+{% block content %}
+<h2>Employee Salary Details</h2>
+
+<h3>Academic Employees</h3>
+<table class="table table-striped">
+    <thead><tr><th>Name</th><th>Salary (Rs.)</th><th>Commission (Rs.)</th></tr></thead>
+    <tbody>
+        {% for sal in academic %}
+        <tr><td>{{ sal.name }}</td><td>{{ sal.salary }}</td><td>{{ sal.commission }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Non-Academic Employees</h3>
+<table class="table table-striped">
+    <thead><tr><th>Name</th><th>Salary (Rs.)</th><th>Commission (Rs.)</th></tr></thead>
+    <tbody>
+        {% for sal in non_academic %}
+        <tr><td>{{ sal.name }}</td><td>{{ sal.salary }}</td><td>{{ sal.commission }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

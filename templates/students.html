@@ -1,15 +1,36 @@
-{% extends "base.html" %}
+{% extends "base_new.html" %}
 
 {% block title %}Students - BCI LMS{% endblock %}
 
 {% block content %}
-<h2>Students Details</h2>
-<table class="table table-striped">
-    <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Batch</th><th>DOB</th></tr></thead>
-    <tbody>
-        {% for student in students %}
-        <tr><td>{{ student.id }}</td><td>{{ student.name }}</td><td>{{ student.course }}</td><td>{{ student.batch }}</td><td>{{ student.dob }}</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="data-section">
+    <div class="data-card">
+        <h2>Students Details</h2>
+        <div class="table-responsive">
+            <table class="table modern-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Batch</th>
+                        <th>DOB</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td data-label="ID">{{ student.id }}</td>
+                        <td data-label="Name">{{ student.name }}</td>
+                        <td data-label="Course">{{ student.course }}</td>
+                        <td data-label="Batch">{{ student.batch }}</td>
+                        <td data-label="DOB">{{ student.dob }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 {% endblock %}
+

@@ -1,27 +1,50 @@
-{% extends "base.html" %}
+{% extends "base_new.html" %}
 
 {% block title %}Salaries - BCI LMS{% endblock %}
 
 {% block content %}
-<h2>Employee Salary Details</h2>
+<div class="data-section">
+    <!-- Academic Employees -->
+    <div class="data-card">
+        <h2>Academic Employees</h2>
+        <div class="table-responsive">
+            <table class="table modern-table">
+                <thead>
+                    <tr><th>Name</th><th>Salary (Rs.)</th><th>Commission (Rs.)</th></tr>
+                </thead>
+                <tbody>
+                    {% for sal in academic %}
+                    <tr>
+                        <td data-label="Name">{{ sal.name }}</td>
+                        <td data-label="Salary (Rs.)">{{ sal.salary }}</td>
+                        <td data-label="Commission (Rs.)">{{ sal.commission }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-<h3>Academic Employees</h3>
-<table class="table table-striped">
-    <thead><tr><th>Name</th><th>Salary (Rs.)</th><th>Commission (Rs.)</th></tr></thead>
-    <tbody>
-        {% for sal in academic %}
-        <tr><td>{{ sal.name }}</td><td>{{ sal.salary }}</td><td>{{ sal.commission }}</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
-
-<h3>Non-Academic Employees</h3>
-<table class="table table-striped">
-    <thead><tr><th>Name</th><th>Salary (Rs.)</th><th>Commission (Rs.)</th></tr></thead>
-    <tbody>
-        {% for sal in non_academic %}
-        <tr><td>{{ sal.name }}</td><td>{{ sal.salary }}</td><td>{{ sal.commission }}</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+    <!-- Non-Academic Employees -->
+    <div class="data-card">
+        <h2>Non-Academic Employees</h2>
+        <div class="table-responsive">
+            <table class="table modern-table">
+                <thead>
+                    <tr><th>Name</th><th>Salary (Rs.)</th><th>Commission (Rs.)</th></tr>
+                </thead>
+                <tbody>
+                    {% for sal in non_academic %}
+                    <tr>
+                        <td data-label="Name">{{ sal.name }}</td>
+                        <td data-label="Salary (Rs.)">{{ sal.salary }}</td>
+                        <td data-label="Commission (Rs.)">{{ sal.commission }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 {% endblock %}
+

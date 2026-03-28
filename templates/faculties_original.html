@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Faculties - BCI LMS{% endblock %}
+
+{% block content %}
+<h2>Faculties of BCI</h2>
+<ul class="list-group">
+    {% for fac in faculties %}
+    <li class="list-group-item">{{ fac.name }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
