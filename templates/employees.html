@@ -1,47 +1,88 @@
-{% extends "base.html" %}
+{% extends "base_new.html" %}
 
 {% block title %}Employees - BCI LMS{% endblock %}
 
 {% block content %}
-<h2>Employee Details</h2>
+<div class="data-section">
+    <!-- Lecturers Card -->
+    <div class="data-card">
+        <h2>Lecturers</h2>
+        <div class="table-responsive">
+            <table class="table modern-table">
+                <thead>
+                    <tr><th>ID</th><th>Name</th></tr>
+                </thead>
+                <tbody>
+                    {% for emp in lecturers %}
+                    <tr>
+                        <td data-label="ID">{{ emp.id }}</td>
+                        <td data-label="Name">{{ emp.name }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-<h3>Lecturers</h3>
-<table class="table table-striped">
-    <thead><tr><th>ID</th><th>Name</th></tr></thead>
-    <tbody>
-        {% for emp in lecturers %}
-        <tr><td>{{ emp.id }}</td><td>{{ emp.name }}</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+    <!-- Admins Card -->
+    <div class="data-card">
+        <h2>Admins</h2>
+        <div class="table-responsive">
+            <table class="table modern-table">
+                <thead>
+                    <tr><th>ID</th><th>Name</th></tr>
+                </thead>
+                <tbody>
+                    {% for emp in admins %}
+                    <tr>
+                        <td data-label="ID">{{ emp.id }}</td>
+                        <td data-label="Name">{{ emp.name }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-<h3>Admins</h3>
-<table class="table table-striped">
-    <thead><tr><th>ID</th><th>Name</th></tr></thead>
-    <tbody>
-        {% for emp in admins %}
-        <tr><td>{{ emp.id }}</td><td>{{ emp.name }}</td></tr>
-        {% endfor %}
-</tbody>
-</table>
+    <!-- Marketing Card -->
+    <div class="data-card">
+        <h2>Marketing</h2>
+        <div class="table-responsive">
+            <table class="table modern-table">
+                <thead>
+                    <tr><th>ID</th><th>Name</th></tr>
+                </thead>
+                <tbody>
+                    {% for emp in marketing %}
+                    <tr>
+                        <td data-label="ID">{{ emp.id }}</td>
+                        <td data-label="Name">{{ emp.name }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-<h3>Marketing</h3>
-<table class="table table-striped">
-    <thead><tr><th>ID</th><th>Name</th></tr></thead>
-    <tbody>
-        {% for emp in marketing %}
-        <tr><td>{{ emp.id }}</td><td>{{ emp.name }}</td></tr>
-        {% endfor %}
-</tbody>
-</table>
-
-<h3>Part Time / Cleaners</h3>
-<table class="table table-striped">
-    <thead><tr><th>ID</th><th>Name</th></tr></thead>
-    <tbody>
-        {% for emp in part_time %}
-        <tr><td>{{ emp.id }}</td><td>{{ emp.name }}</td></tr>
-        {% endfor %}
-</tbody>
-</table>
+    <!-- Part Time / Cleaners Card -->
+    <div class="data-card">
+        <h2>Part Time / Cleaners</h2>
+        <div class="table-responsive">
+            <table class="table modern-table">
+                <thead>
+                    <tr><th>ID</th><th>Name</th></tr>
+                </thead>
+                <tbody>
+                    {% for emp in part_time %}
+                    <tr>
+                        <td data-label="ID">{{ emp.id }}</td>
+                        <td data-label="Name">{{ emp.name }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 {% endblock %}
+

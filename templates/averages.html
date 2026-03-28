@@ -1,15 +1,27 @@
-{% extends "base.html" %}
+{% extends "base_new.html" %}
 
 {% block title %}Averages - BCI LMS{% endblock %}
 
 {% block content %}
-<h2>Course Average Details</h2>
-<table class="table table-striped">
-    <thead><tr><th>Type</th><th>Average</th></tr></thead>
-    <tbody>
-        {% for avg in averages %}
-        <tr><td>{{ avg.type }}</td><td>{{ avg.average }}</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="data-section">
+    <div class="data-card">
+        <h2>Course Average Details</h2>
+        <div class="table-responsive">
+            <table class="table modern-table">
+                <thead>
+                    <tr><th>Type</th><th>Average</th></tr>
+                </thead>
+                <tbody>
+                    {% for avg in averages %}
+                    <tr>
+                        <td data-label="Type">{{ avg.type }}</td>
+                        <td data-label="Average">{{ avg.average }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 {% endblock %}
+
