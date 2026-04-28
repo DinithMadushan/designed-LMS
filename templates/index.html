@@ -1,79 +1,170 @@
-{% extends "base_new.html" %}
-
-{% block title %}Home - BCI LMS{% endblock %}
-
-{% block content %}
-<!-- Modern Hero Section -->
-<section class="hero">
-    <div class="container hero-content">
-        <h1>Welcome to BCI Campus Management System</h1>
-        <p class="lead">Benedict XVI Catholic International Institute of Higher Education LMS – Empowering learning with seamless management tools.</p>
-        <a href="#features" class="btn btn-light btn-lg fw-medium px-4 me-3">Explore Features</a>
-        <a href="{{ url_for('courses') }}" class="btn btn-outline-light btn-lg fw-medium px-4">View Courses</a>
-    </div>
-</section>
-
-<!-- Feature Grid -->
-<section id="features" class="py-5">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCI Campus Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
     <div class="container">
-        <div class="row text-center mb-5">
-            <div class="col-lg-8 mx-auto">
-                <h2 class="display-5 fw-bold mb-3 text-gradient">Manage Your Campus Effortlessly</h2>
-                <p class="lead text-muted">Access all key sections with modern, intuitive interface.</p>
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>🎓 BCI Campus Management System</h1>
+                <p>Benedict XVI Catholic International Institute</p>
             </div>
-        </div>
-        <div class="feature-grid">
-            <div class="feature-card col-span-1" style="animation-delay: 0.1s;">
-                <div class="mb-3">
-                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="employees">Employees</a></li>
+                    <li><a href="#" class="nav-link" data-page="courses">Courses</a></li>
+                    <li><a href="#" class="nav-link" data-page="students">Students</a></li>
+                    <li><a href="#" class="nav-link" data-page="faculties">Faculties</a></li>
+                    <li><a href="#" class="nav-link" data-page="salary">Salary</a></li>
+                    <li><a href="#" class="nav-link" data-page="averages">Averages</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <section id="home" class="page active">
+                <div class="dashboard">
+                    <h2>Welcome to BCI Campus Management System</h2>
+                    <p>Manage students, courses, employees, and more.</p>
+                    <div class="dashboard-grid">
+                        <div class="card" onclick="navigateTo('employees')">
+                            <h3>👥 Employees</h3>
+                            <p>View and manage employee records</p>
+                        </div>
+                        <div class="card" onclick="navigateTo('courses')">
+                            <h3>📚 Courses</h3>
+                            <p>Browse all available courses</p>
+                        </div>
+                        <div class="card" onclick="navigateTo('students')">
+                            <h3>🎓 Students</h3>
+                            <p>Manage student information</p>
+                        </div>
+                        <div class="card" onclick="navigateTo('faculties')">
+                            <h3>🏫 Faculties</h3>
+                            <p>View faculty departments</p>
+                        </div>
+                        <div class="card" onclick="navigateTo('salary')">
+                            <h3>💰 Salary</h3>
+                            <p>Employee salary details</p>
+                        </div>
+                        <div class="card" onclick="navigateTo('averages')">
+                            <h3>📊 Averages</h3>
+                            <p>Course average information</p>
+                        </div>
+                    </div>
                 </div>
-                <h3>Students & Faculty</h3>
-                <p>Track student details, faculty information, and academic progress in one place.</p>
-                <a href="{{ url_for('students') }}" class="btn btn-outline-primary mt-3">View Students</a>
-            </div>
-            <div class="feature-card col-span-1" style="animation-delay: 0.2s;">
-                <div class="mb-3">
-                    <i class="fas fa-book fa-3x text-accent mb-3"></i>
+            </section>
+
+            <!-- Employees Page -->
+            <section id="employees" class="page">
+                <h2>Employee Details</h2>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Name</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-list"></tbody>
+                    </table>
                 </div>
-                <h3>Courses & Employees</h3>
-                <p>Manage courses, credits, fees, and all employee categories with ease.</p>
-                <a href="{{ url_for('courses') }}" class="btn btn-outline-primary mt-3">View Courses</a>
-            </div>
-            <div class="feature-card col-span-1" style="animation-delay: 0.3s;">
-                <div class="mb-3">
-                    <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+            </section>
+
+            <!-- Courses Page -->
+            <section id="courses" class="page">
+                <h2>Course Details</h2>
+                <div class="filter-btn">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="Degree">Degree</button>
+                    <button class="filter-tab" data-filter="Diploma">Diploma</button>
+                    <button class="filter-tab" data-filter="Certificate">Certificate</button>
                 </div>
-                <h3>Analytics & Salaries</h3>
-                <p>Monitor averages, salaries, commissions, and performance metrics.</p>
-                <a href="{{ url_for('salaries') }}" class="btn btn-outline-primary mt-3">View Analytics</a>
-            </div>
-        </div>
+                <div id="courses-content" class="cards-grid"></div>
+            </section>
+
+            <!-- Students Page -->
+            <section id="students" class="page">
+                <h2>Student Details</h2>
+                <div class="filter-btn">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="Degree">Degree</button>
+                    <button class="filter-tab" data-filter="Diploma">Diploma</button>
+                    <button class="filter-tab" data-filter="Certificate">Certificate</button>
+                </div>
+                <div id="students-content" class="cards-grid"></div>
+            </section>
+
+            <!-- Faculties Page -->
+            <section id="faculties" class="page">
+                <h2>Faculties of BCI</h2>
+                <div id="faculties-content" class="list-container"></div>
+            </section>
+
+            <!-- Salary Page -->
+            <section id="salary" class="page">
+                <h2>Employee Salary Details</h2>
+                <div class="salary-sections">
+                    <div class="salary-section">
+                        <h3>Academic Employee Salary</h3>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Salary (Rs.)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="academic-list"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="salary-section">
+                        <h3>Non-Academic Employee Salary</h3>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Salary (Rs.)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="non-academic-list"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Averages Page -->
+            <section id="averages" class="page">
+                <h2>Course Average Details</h2>
+                <div id="averages-content" class="cards-grid"></div>
+            </section>
+
+            <!-- Contact Page -->
+            <section id="contact" class="page">
+                <h2>Contact Information</h2>
+                <div id="contact-content" class="contact-box"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 BCI Campus Management System. All rights reserved.</p>
+        </footer>
     </div>
-</section>
-{% endblock %}
 
-{% block scripts %}
-<script>
-// Smooth scroll for buttons
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
-        });
-    });
-});
-
-// Navbar shrink on scroll
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        navbar.style.background = 'rgba(30, 64, 175, 0.98)';
-    } else {
-        navbar.style.background = 'rgba(30, 64, 175, 0.95)';
-    }
-});
-</script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-{% endblock %}
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
 
